@@ -1,0 +1,113 @@
+.form-card {
+  margin: -5px 0 22px;
+}
+.task-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.task-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 650;
+}
+.task-form-grid input,
+.task-form-grid select,
+.task-form-grid textarea,
+.panel-heading select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline-color: var(--primary);
+}
+.task-form-grid .wide {
+  grid-column: 1/-1;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tasks-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.task-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.complete-button {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.complete-button.is-complete {
+  background: #22c55e;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.task-meta {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.task-description {
+  margin: 7px 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+.task-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-status {
+  padding: 5px 8px;
+  border-radius: 9px;
+  text-transform: capitalize;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+}
+.task-status.en_progreso {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.task-status.entregada {
+  background: #dcfce7;
+  color: #15803d;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+.text-button.danger {
+  color: var(--danger);
+}
+@media (max-width: 560px) {
+  .task-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .task-card {
+    grid-template-columns: auto 1fr;
+  }
+  .task-card-actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}

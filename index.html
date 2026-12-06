@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StudentFlow | Tareas</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-card">
+                <div class="brand-mark">SF</div>
+                <div class="brand-copy"><strong>StudentFlow</strong><span>Gestor de vida académica</span></div>
+            </div>
+            <nav class="sidebar-nav"><a class="nav-item" href="../index.html"><span
+                        class="nav-symbol">⌂</span>Dashboard</a><a class="nav-item" href="../materias/index.html"><span
+                        class="nav-symbol">▯</span>Materias</a><a class="nav-item is-active" href="index.html"><span
+                        class="nav-symbol">☷</span>Tareas</a><a class="nav-item" href="../calendario/index.html"><span
+                        class="nav-symbol">▣</span>Calendario</a><a class="nav-item" href="../ajustes/index.html"><span
+                        class="nav-symbol">⚙</span>Ajustes</a></nav>
+        </aside>
+        <section class="main-panel">
+            <header class="topbar">
+                <div class="topbar-brand">
+                    <div class="mini-mark">SF</div>
+                    <div><strong>StudentFlow</strong><span>Gestor de vida académica</span></div>
+                </div><label class="global-search">⌕<input id="task-search" type="search"
+                        placeholder="Buscar una tarea..."></label>
+            </header>
+            <section class="content-area">
+                <div class="page-header">
+                    <div>
+                        <h1>Tareas</h1>
+                        <p>Planifica, actualiza y completa tus entregas.</p>
+                    </div><button class="primary-button" id="open-form">+ Nueva tarea</button>
+                </div>
+                <section class="form-card is-hidden" id="task-form-card">
+                    <form id="task-form"><input id="task-id" type="hidden">
+                        <div class="task-form-grid"><label>Título<input id="task-title" required maxlength="100"
+                                    placeholder="Ej: Taller de algoritmos"></label><label>Materia<select
+                                    id="task-subject" required></select></label><label>Fecha de entrega<input
+                                    id="task-date" type="date" required></label><label>Prioridad<select
+                                    id="task-priority">
+                                    <option value="baja">Baja</option>
+                                    <option value="media" selected>Media</option>
+                                    <option value="alta">Alta</option>
+                                </select></label><label class="wide">Descripción<textarea id="task-description" rows="2"
+                                    placeholder="Detalles de la tarea (opcional)"></textarea></label></div>
+                        <div class="form-actions"><button class="secondary-button" type="button"
+                                id="cancel-form">Cancelar</button><button class="primary-button">Guardar tarea</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Listado de tareas</h2><select id="status-filter">
+                            <option value="todas">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="en_progreso">En progreso</option>
+                            <option value="entregada">Entregadas</option>
+                        </select>
+                    </div>
+                    <div id="tasks-list" class="tasks-table"></div>
+                    <p id="empty-tasks" class="empty is-hidden">No hay tareas que coincidan.</p>
+                </section>
+            </section>
+        </section>
+    </main><template id="task-template">
+        <article class="task-card"><button class="complete-button" data-action="complete"
+                title="Marcar como entregada"></button>
+            <div><strong class="task-title"></strong><small class="task-meta"></small>
+                <p class="task-description"></p>
+            </div>
+            <div class="task-card-actions"><span class="task-status"></span><button class="text-button"
+                    data-action="edit">Editar</button><button class="text-button danger"
+                    data-action="delete">Eliminar</button></div>
+        </article>
+    </template>
+    <script src="app.js" defer></script>
+</body>
+
+</html>
